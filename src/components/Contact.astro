@@ -15,8 +15,8 @@ const { contact, email, links } = profile;
     <a class="mail" href={`mailto:${email}`}>{email}</a>
     <p class="small soft" id="copied" role="status">Click the email to copy it.</p>
     <div class="links">
-      <a href={links.linkedin}>LinkedIn</a>
-      <a href={links.github}>GitHub</a>
+      <a href={links.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+      <a href={links.github} target="_blank" rel="noopener">GitHub</a>
       <a href={links.resume} id="resume-link" aria-haspopup="dialog">Resume</a>
     </div>
   </div>

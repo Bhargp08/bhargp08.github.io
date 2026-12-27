@@ -8,7 +8,7 @@ const { title, heading, image, rowImage, imageAlt, repo, linkLabel, demo, large 
 const { Content } = await render(project);
 ---
 <section class="band part" id={project.id}>
-  <div class="in">
+  <div class="in" data-dot={large ? true : undefined}>
     {large ? (
       <>
         <h3 class="lg">{heading}</h3>
@@ -31,7 +31,7 @@ const { Content } = await render(project);
       </>
     ) : (
       <>
-        <div class="row">
+        <div class="row" data-dot>
           <figure class="pic"><Picture file={rowImage ?? image} alt={imageAlt} /></figure>
           <div>
             <h3>{heading ?? title}</h3>

@@ -15,7 +15,7 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
   <section class="band" id="right-now">
     <div class="in">
       <h2>Right now</h2>
-      <div class="two">
+      <div class="two" data-dot>
         {profile.rightNow.map((r) => (
           <div>
             <h3>{r.heading}</h3>
@@ -29,7 +29,7 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
   <section class="band" id="projects">
     <div class="in">
       <h2>Projects</h2>
-      <ul class="cards">{projects.map((project) => <ProjectCard project={project} />)}</ul>
+      <ul class="cards" data-dot="rows">{projects.map((project) => <ProjectCard project={project} />)}</ul>
     </div>
   </section>
   <section class="band" id="background">

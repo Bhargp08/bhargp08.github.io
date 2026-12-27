@@ -33,5 +33,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     </nav>
     <main id="main" tabindex="-1"><slot /></main>
     <footer>{profile.footer}</footer>
+    <svg id="zigzag" aria-hidden="true" focusable="false"></svg>
+    <script>
+      import '../scripts/zigzag';
+    </script>
   </body>
 </html>

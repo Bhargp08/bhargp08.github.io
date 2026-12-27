@@ -178,6 +178,40 @@ test('accessibility scan (axe)', async () => {
   }
 });
 
+test('LinkedIn and GitHub open in a new tab', async () => {
+  const { page, context } = await open('/');
+  for (const name of ['LinkedIn', 'GitHub'])
+    assert.equal(await page.getByRole('link', { name, exact: true }).getAttribute('target'), '_blank', name);
+  await context.close();
+});
+
+test('one dot per block in the side margins, lit as its block is centred', async () => {
+  const expected = { '/': 5, '/projects/': 8, '/robotics/': 3 };
+  for (const path of PAGES) {
+    const { page, context } = await open(path, { viewport: { width: 1728, height: 900 }, reducedMotion: 'reduce' });
+    const dots = page.locator('#zigzag circle');
+    await dots.first().waitFor({ state: 'attached' });
+    assert.equal(await dots.count(), expected[path], `${path} dot count`);
+    const lit = () => page.evaluate(() => [...document.querySelectorAll('#zigzag circle')].flatMap((c, i) => (c.classList.contains('on') ? [i] : [])));
+    for (let i = 0; i < expected[path]; i++) {
+      await page.evaluate((n) => scrollTo(0, +document.querySelectorAll('#zigzag circle')[n].getAttribute('cy') - innerHeight / 2), i);
+      await page.waitForTimeout(60);
+      const on = await lit();
+      assert.equal(on.length, 1);
+      if (i > 0 && i < expected[path] - 1) assert.equal(on[0], i, `${path} row ${i}`);
+    }
+    for (const [y, i] of [[0, 0], [1e6, expected[path] - 1]]) {
+      await page.evaluate((v) => scrollTo(0, v), y);
+      await page.waitForTimeout(60);
+      assert.deepEqual(await lit(), [i], `${path} end of page`);
+    }
+    await page.setViewportSize({ width: 375, height: 800 });
+    await page.waitForTimeout(150);
+    assert.equal(await dots.count(), 0, `${path} hides dots on phones`);
+    await context.close();
+  }
+});
+
 test('every internal link and anchor resolves', async () => {
   const seen = new Set();
   for (const path of PAGES) {
