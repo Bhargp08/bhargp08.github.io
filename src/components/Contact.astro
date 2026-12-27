@@ -1,0 +1,36 @@
+---
+import { getImage } from 'astro:assets';
+import { profile } from '../data/profile';
+import resume from '../assets/images/resume.png';
+
+const page = await getImage({ src: resume, format: 'webp', width: 1600 });
+const { contact, email, links } = profile;
+---
+<section class="band" id="contact">
+  <div class="in">
+    <h2>{contact.title}</h2>
+    <div class="asks">
+      {contact.asks.map((a) => <div><h3>{a.heading}</h3><p>{a.text}</p></div>)}
+    </div>
+    <a class="mail" href={`mailto:${email}`}>{email}</a>
+    <p class="small soft" id="copied" role="status">Click the email to copy it.</p>
+    <div class="links">
+      <a href={links.linkedin}>LinkedIn</a>
+      <a href={links.github}>GitHub</a>
+      <a href={links.resume} id="resume-link" aria-haspopup="dialog">Resume</a>
+    </div>
+  </div>
+</section>
+
+<dialog id="resume" aria-label="Resume">
+  <form method="dialog">
+    <a href={links.resume} download="Bharg_Patel_Resume.pdf">Download PDF</a>
+    <button>Close</button>
+  </form>
+  <img src={page.src} width={page.attributes.width} height={page.attributes.height} alt="Resume of Bharg Patel" loading="lazy" decoding="async" />
+</dialog>
+
+<script>
+  import '../scripts/copy-email';
+  import '../scripts/dialogs';
+</script>

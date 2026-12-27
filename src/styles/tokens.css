@@ -1,0 +1,23 @@
+@font-face { font-family: 'Atkinson Hyperlegible Next'; font-weight: 400; font-display: swap; src: url('../assets/fonts/atkinson-hyperlegible-next-400.woff2') format('woff2'); }
+@font-face { font-family: 'Atkinson Hyperlegible Next'; font-weight: 600; font-display: swap; src: url('../assets/fonts/atkinson-hyperlegible-next-600.woff2') format('woff2'); }
+@font-face { font-family: 'Familjen Grotesk'; font-weight: 500; font-display: swap; src: url('../assets/fonts/familjen-grotesk-500.woff2') format('woff2'); }
+@font-face { font-family: 'Familjen Grotesk'; font-weight: 600; font-display: swap; src: url('../assets/fonts/familjen-grotesk-600.woff2') format('woff2'); }
+
+/* One palette in both themes. Coral marks only the thing being pointed at. */
+:root {
+  color-scheme: dark;
+  --deep: #07080f;
+  --mid: #0e111d;
+  --contact: #17102f;
+  --line: #262c46;
+  --purple-line: #46327f;
+  --lav: #a996e8;
+  --lav-hover: #bcacf0;
+  --ink: #1d1238;
+  --bone: #eef1e8;
+  --soft: #a9b0c6;
+  --coral: #ff8a6b;
+  --head: 'Familjen Grotesk', 'Trebuchet MS', sans-serif;
+  --body: 'Atkinson Hyperlegible Next', Verdana, sans-serif;
+  --side: max(5vw, 18px);
+}

@@ -1,0 +1,52 @@
+---
+interface Props { kind: 'sleep' | 'neuron' | 'knowledge' }
+const { kind } = Astro.props;
+---
+{kind === 'sleep' && (
+  <details class="try">
+    <summary>Try it: how sticky is a sleep stage?</summary>
+    <div class="gate">
+      <p>Drag the slider to the right. The model starts to expect each stage to last, so the jumpy line settles into blocks.</p>
+      <svg class="plot" id="slp" role="img" aria-label="Sleep stages over one night, decoded from made-up data"></svg>
+      <div class="sl">
+        <label for="stay">Chance of staying in the same stage: <b id="stayv">90%</b></label>
+        <input id="stay" type="range" min="20" max="99" step="1" value="90" />
+      </div>
+      <p class="out" id="slpo" aria-live="polite"></p>
+      <p class="small soft fine">Made-up signal, decoded in your browser with the same kind of method (Viterbi). Not project results.</p>
+    </div>
+  </details>
+)}
+{kind === 'neuron' && (
+  <details class="try">
+    <summary>Try it: push current into a neuron</summary>
+    <div class="gate">
+      <p>Drag the slider. With little current the neuron stays quiet. Past a point it starts firing, and more current makes it fire faster.</p>
+      <svg class="plot" id="izh" role="img" aria-label="Voltage of a simulated neuron over 300 milliseconds"></svg>
+      <div class="sl">
+        <label for="cur">Input current: <b id="curv">10</b></label>
+        <input id="cur" type="range" min="0" max="20" step="0.5" value="10" />
+      </div>
+      <p class="out" id="izho" aria-live="polite"></p>
+      <p class="small soft fine">A simulation of the Izhikevich example, run in your browser.</p>
+    </div>
+  </details>
+)}
+{kind === 'knowledge' && (
+  <details class="try">
+    <summary>Try it: travel back in time</summary>
+    <div class="gate">
+      <p>Drag the date. The same question gets whatever answer was current then.</p>
+      <div class="qa">
+        <p class="soft">Question: When does the library close?</p>
+        <p class="big" id="ka" aria-live="polite"></p>
+        <p class="small soft" id="ks"></p>
+      </div>
+      <div class="sl">
+        <label for="when">Answer as of: <b id="whenv"></b></label>
+        <input id="when" type="range" min="0" max="3" step="1" value="3" />
+      </div>
+      <p class="small soft fine">A made-up website, to show the idea.</p>
+    </div>
+  </details>
+)}

@@ -1,0 +1,37 @@
+---
+import '../styles/tokens.css';
+import '../styles/global.css';
+import { profile } from '../data/profile';
+
+interface Props { title: string; description: string; page: 'home' | 'projects' | 'robotics' }
+const { title, description, page } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={profile.name} />
+    <meta property="og:description" content={profile.ogDescription} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content="website" />
+    <!-- [PLACEHOLDER: favicon]. The empty icon stops a 404 until there is one. -->
+    <link rel="icon" href="data:," />
+    <!-- [PLACEHOLDER: og image] 1200x630 -->
+  </head>
+  <body class={`page-${page}`}>
+    <a class="skip" href="#main">Skip to content</a>
+    <nav aria-label="Main">
+      <a href="/">{profile.name}</a>
+      <a href="/projects/" aria-current={page === 'projects' ? 'page' : undefined}>Projects</a>
+      <a href="/robotics/" aria-current={page === 'robotics' ? 'page' : undefined}>Robotics</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+    <main id="main" tabindex="-1"><slot /></main>
+    <footer>{profile.footer}</footer>
+  </body>
+</html>

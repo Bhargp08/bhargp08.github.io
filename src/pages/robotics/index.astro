@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import Gate from '../../components/Gate.astro';
+import { robotics } from '../../data/robotics';
+---
+<Base title="Robotics | Bharg Patel" description={robotics.intro} page="robotics">
+  <section class="band top">
+    <div class="in">
+      <a class="go back" href="/"><span aria-hidden="true">&larr;&nbsp;</span>Home</a>
+      <h1>Robotics</h1>
+      <p class="soft">{robotics.intro}</p>
+    </div>
+  </section>
+  <section class="band part" id="role">
+    <div class="in">
+      <h2>{robotics.title}</h2>
+      <div class="intro">
+        <p>{robotics.summary}</p>
+        <p class="soft">{robotics.role}</p>
+      </div>
+      <div class="duo">
+        {robotics.boxes.map((b) => <div><h3>{b.heading}</h3><p>{b.text}</p></div>)}
+      </div>
+      <p class="small soft">{robotics.note}</p>
+      <Gate />
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,20 @@
+---
+import { profile } from '../data/profile';
+const { title, paragraphs } = profile.hero;
+---
+<header class="hero">
+  <div class="txt">
+    <h1>{title}</h1>
+    {paragraphs.map((text) => <p>{text}</p>)}
+    <div class="acts">
+      <a class="btn" href="#contact">Get in touch</a>
+      <a class="btn line" href="#projects">See the work</a>
+    </div>
+  </div>
+  <canvas id="eeg" tabindex="0" role="img" aria-label="Drawing of a head seen from above wearing an EEG cap. Wires lead from its electrodes to moving brainwave traces."></canvas>
+  <div class="sig"><span>Simulated signal, not patient data</span><button id="pause" type="button">Pause</button></div>
+</header>
+
+<script>
+  import '../scripts/eeg';
+</script>

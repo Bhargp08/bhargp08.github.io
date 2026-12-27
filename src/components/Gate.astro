@@ -1,0 +1,22 @@
+<div class="gate">
+  <h3>Try it: how sure should a robot be before it acts?</h3>
+  <p>Drag the slider. Each dot is a possible grasp, placed by the robot’s predicted chance of success. Filled dots would work and hollow dots would fail. Raise the bar and the robot makes fewer wrong calls, but leaves more undecided. Coral dots are wrong calls.</p>
+  <svg id="dots" role="img" aria-label="80 example grasps arranged by predicted chance of success"></svg>
+  <div class="zones" aria-hidden="true"><span id="zn">Don’t grasp</span><span id="za">Hold back</span><span id="zy">Grasp</span></div>
+  <div class="ctl">
+    <div>
+      <label for="bar">Confidence needed: <b id="barv">70%</b></label>
+      <input id="bar" type="range" min="50" max="95" step="5" value="70" />
+    </div>
+    <dl class="tally" aria-live="polite">
+      <div><dt>decided</dt><dd id="nd">48</dd></div>
+      <div><dt>held back</dt><dd id="nh">32</dd></div>
+      <div class="bad"><dt>wrong calls</dt><dd id="nw">7</dd></div>
+    </dl>
+  </div>
+  <p class="small soft fine">Made-up example data to show the idea. These are not project results.</p>
+</div>
+
+<script>
+  import '../scripts/gate';
+</script>
