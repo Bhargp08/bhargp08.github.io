@@ -177,7 +177,7 @@ h3.lg { font-size: clamp(28px, 3.4vw, 42px); line-height: 1.15; }
   .hero h1 { font-size: 36px; }
   .hero p { font-size: 17px; line-height: 1.5; }
   #eeg { position: static; width: calc(100% + 36px); margin: 20px -18px 0; height: 360px; }
-  .sig { position: static; justify-content: space-between; padding: 4px 0 18px; }
+  .sig { position: static; justify-content: flex-end; padding: 4px 0 18px; }
   .two, .asks, .bg, .row, .duo, .ctl { grid-template-columns: minmax(0, 1fr); }
   .bg > div + div::before { left: -10px; right: -10px; top: -24px; bottom: auto; width: auto; height: 1px; }
   .flow { grid-template-columns: minmax(0, 1fr); }

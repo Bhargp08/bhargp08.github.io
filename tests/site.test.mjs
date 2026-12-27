@@ -37,7 +37,7 @@ const COPY = {
     'I’m Bharg, a first-year college student in San Jose. I work on predicting seizures from EEG, and on helping humanoid robots recognize when they aren’t sure.',
     'I’m looking for a software, neural or robotics engineering internship for summer 2027, and for research to contribute to.',
     'Research intern at UC San Diego’s Swartz Center. First place at Party’s Multiplayer Hackathon with VC Gauntlet.',
-    'Get in touch', 'See the work', 'Simulated signal, not patient data', 'Right now',
+    'Get in touch', 'See the work', 'Right now',
     'Swartz Center, UC San Diego', 'Computational Neuroscience Research Intern, August 2026 to present',
     'World Trade Factory', 'Robotics Humanoid Engineer, October 2026 to present',
     'First place at a hackathon: AI agents debate your startup idea.', 'Testing whether EEG can show the run-up to a seizure.',
