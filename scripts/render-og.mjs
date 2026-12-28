@@ -11,7 +11,7 @@ await page.addStyleTag({
   content: `
     nav { position: absolute; top: 28px; left: 0; }
     nav a { display: none; }
-    nav a:first-child { display: inline-flex; font-size: 30px; }
+    nav a:first-child { display: inline-flex; font-size: 42px; }
     .hero { height: 630px; padding-block: 0; }
     .hero .txt { width: 50%; }
     .hero h1 { font-size: 66px; line-height: 1.1; }
