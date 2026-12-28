@@ -2,7 +2,7 @@
 
 Portfolio site: Astro, static output, TypeScript, plain CSS.
 
-Live at https://bhargp08.github.io. Changes go online only when the deploy workflow is run by hand.
+Live at https://bhargp08.github.io. Pushes and merges to `main` deploy automatically.
 
 ## Run it
 
@@ -50,8 +50,9 @@ The tests in `tests/site.test.mjs` hold the approved copy, so update them when t
 
 ## Publish
 
-1. Commit and push to `main`.
-2. In Actions, run **Deploy to GitHub Pages** by hand.
+1. Finish the checks above.
+2. Commit and push to `main`, or merge a pull request into `main`.
+3. **Deploy to GitHub Pages** runs on its own. You can also run it by hand from Actions.
 
 Guide: https://docs.astro.build/en/guides/deploy/github
 
