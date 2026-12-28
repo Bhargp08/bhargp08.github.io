@@ -184,6 +184,16 @@ test('accessibility scan (axe)', async () => {
   }
 });
 
+test('every page has a link preview picture that loads', async () => {
+  for (const path of PAGES) {
+    const { page, context } = await open(path);
+    const src = await page.locator('meta[property="og:image"]').getAttribute('content');
+    assert.equal(src, 'https://bhargp08.github.io/og.png', path);
+    await context.close();
+  }
+  assert.equal((await fetch(`${base}/og.png`)).status, 200);
+});
+
 test('LinkedIn and GitHub open in a new tab', async () => {
   const { page, context } = await open('/');
   for (const name of ['LinkedIn', 'GitHub'])

@@ -10,6 +10,7 @@
     "build": "astro check && astro build",
     "preview": "astro preview",
     "resume": "node scripts/render-resume.mjs",
+    "og": "node scripts/render-og.mjs",
     "test": "npm run build && node --test tests/*.test.mjs",
     "lighthouse": "node scripts/lighthouse.mjs"
   },
