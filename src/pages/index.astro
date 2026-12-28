@@ -12,11 +12,11 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
 ---
 <Base title={profile.name} description={profile.description} page="home">
   <Hero />
-  <section class="band" id="right-now">
+  <section class="band" id="experience">
     <div class="in">
-      <h2>Right now</h2>
+      <h2>Experience</h2>
       <div class="two" data-dot>
-        {profile.rightNow.map((r) => (
+        {profile.experience.map((r) => (
           <div>
             <h3>{r.heading}</h3>
             <p class="soft">{r.line}</p>

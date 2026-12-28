@@ -23,7 +23,7 @@ The tests use the Google Chrome already installed on this computer.
 |---|---|
 | A project | `src/content/projects/<key>.md` |
 | Add a project | one new `.md` file and one image in `src/assets/images` or `src/assets/drawings` |
-| Name, hero, Right now, links, email, contact | `src/data/profile.ts` |
+| Name, hero, Experience, links, email, contact | `src/data/profile.ts` |
 | NASA box, certificates, education, skills | `src/data/background.ts` |
 | Research page | `src/data/research.ts` |
 | Robotics page | `src/data/robotics.ts` |

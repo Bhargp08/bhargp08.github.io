@@ -36,8 +36,7 @@ const COPY = {
     'Building AI systems for the brain and for robots',
     'I’m Bharg, a first-year college student in San Jose. I work on predicting seizures from EEG, and on helping humanoid robots recognize when they aren’t sure.',
     'I’m looking for a software, neural or robotics engineering internship for summer 2027, and for research to contribute to.',
-    'Research intern at UC San Diego’s Swartz Center. First place at Party’s Multiplayer Hackathon with VC Gauntlet.',
-    'Get in touch', 'See the work', 'Right now',
+    'Get in touch', 'See the work', 'Experience',
     'Swartz Center, UC San Diego', 'Computational Neuroscience Research Intern, August 2026 to present',
     'World Trade Factory', 'Robotics Humanoid Engineer, October 2026 to present',
     'First place at a hackathon: AI agents debate your startup idea.', 'Testing whether EEG can show the run-up to a seizure.',
@@ -108,6 +107,13 @@ test('approved copy appears exactly, with no em dashes or excluded projects', as
     const { page, context } = await open(path);
     const text = flat(await page.evaluate(() => document.body.textContent));
     for (const s of COPY[path]) assert.ok(text.includes(s), `${path} is missing: ${s}`);
+    if (path === '/') {
+      assert.ok(!text.includes('Right now'), 'home still says Right now');
+      assert.ok(
+        !text.includes('Research intern at UC San Diego’s Swartz Center. First place at Party’s Multiplayer Hackathon with VC Gauntlet.'),
+        'removed hero paragraph is still on the home page',
+      );
+    }
     const html = await page.content();
     assert.ok(!html.includes('—'), `${path} has an em dash`);
     for (const word of ['SeizureCast', 'CashPilot', 'coMind', 'autodiff', 'DigiBloom'])
