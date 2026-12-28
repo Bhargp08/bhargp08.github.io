@@ -8,7 +8,7 @@ import { chromium } from 'playwright-core';
 import AxeBuilder from '@axe-core/playwright';
 import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs';
 
-const PAGES = ['/', '/projects/', '/robotics/'];
+const PAGES = ['/', '/research/', '/projects/', '/robotics/'];
 let server, browser, base;
 
 before(async () => {
@@ -56,13 +56,19 @@ const COPY = {
     'Running a lab or research project?', 'I’d like to contribute to work on EEG, neurotechnology, or robots that handle uncertainty well.',
     'bhargdb@gmail.com', 'Click the email to copy it.', 'LinkedIn', 'GitHub', 'Resume', 'Download PDF', 'Bharg Patel, San Jose, California',
   ],
-  '/projects/': [
-    'Brain signals, neuron models, behavior and AI tools.', 'Neuroscience', 'AI systems',
+  '/research/': [
+    'Swartz Center, UC San Diego', 'Computational Neuroscience Research Intern, August 2026 to present',
+    'At the Swartz Center I work on EEG signal processing for deep learning, focused on seizure prediction.',
+    'Seizure Prediction', 'classifying segments of EEG as preictal or interictal',
+    'Foundation Models', 'instead of training everything from scratch.',
     'Can a frozen EEG model spot the run-up to a seizure?',
-    'I emailed Arnaud Delorme about my seizure prediction project, and that became a research internship. I work with him on EEG signal processing for deep learning.',
     'Research code', 'A linear head on REVE, a frozen EEG foundation model, separating the 5 minutes before a seizure from recordings without seizures. One patient (CHB-MIT chb01). Train, validation and test are split by recording file.',
     'Raw EEG', 'One patient’s recordings from the public CHB-MIT scalp EEG dataset', 'Resampled to 200 Hz and cut into 10 second pieces',
     'REVE turns each window into features', 'Before a seizure, or a recording without one',
+  ],
+  '/projects/': [
+    'Brain signals, neuron models, behavior and AI tools.', 'Neuroscience', 'AI systems',
+    'Testing whether EEG can show the run-up to a seizure.', 'More on the Research page',
     'Sleep has stages. SleepStates tries to find them from one EEG channel without being told the answers, then compares what it found with expert labels from the public Sleep-EDF dataset.',
     'I wrote the PCA, Gaussian mixture and hidden Markov models from scratch in NumPy.',
     'You write a neuron model as a few equations in a small text format, and NeuronLab turns it into code that runs. The examples include FitzHugh–Nagumo, Hodgkin–Huxley and Izhikevich neurons.',
@@ -145,7 +151,7 @@ test('phone number appears only in the resume, never in pages, source or Git his
 });
 
 test('titles, one H1, canonical and no console errors', async () => {
-  const titles = { '/': 'Bharg Patel', '/projects/': 'Projects | Bharg Patel', '/robotics/': 'Robotics | Bharg Patel' };
+  const titles = { '/': 'Bharg Patel', '/research/': 'Research | Bharg Patel', '/projects/': 'Projects | Bharg Patel', '/robotics/': 'Robotics | Bharg Patel' };
   for (const path of PAGES) {
     const { page, context, errors } = await open(path);
     assert.equal(await page.title(), titles[path]);
@@ -186,7 +192,7 @@ test('LinkedIn and GitHub open in a new tab', async () => {
 });
 
 test('one dot per block in the side margins, lit as its block is centred', async () => {
-  const expected = { '/': 5, '/projects/': 8, '/robotics/': 3 };
+  const expected = { '/': 5, '/research/': 3, '/projects/': 8, '/robotics/': 3 };
   for (const path of PAGES) {
     const { page, context } = await open(path, { viewport: { width: 1728, height: 900 }, reducedMotion: 'reduce' });
     const dots = page.locator('#zigzag circle');

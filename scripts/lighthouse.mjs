@@ -6,7 +6,7 @@ import { preview } from 'astro';
 const server = await preview({ root: '.', server: { port: 4329 }, logLevel: 'error' });
 const chrome = await launch({ chromeFlags: ['--headless=new'] });
 let failed = false;
-for (const path of ['/', '/projects/', '/robotics/']) {
+for (const path of ['/', '/research/', '/projects/', '/robotics/']) {
   const { lhr } = await lighthouse(`http://localhost:${server.port}${path}`, { port: chrome.port, logLevel: 'error' });
   const scores = Object.values(lhr.categories).map((c) => [c.title, Math.round(c.score * 100)]);
   if (scores.some(([, s]) => s < 90)) failed = true;

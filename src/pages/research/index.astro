@@ -1,0 +1,40 @@
+---
+import { getEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { research } from '../../data/research';
+
+const { reve } = research;
+const project = await getEntry('projects', 'reve');
+---
+<Base title="Research | Bharg Patel" description={`${research.title}. ${research.role}`} page="research">
+  <section class="band top">
+    <div class="in">
+      <a class="go back" href="/"><span aria-hidden="true">&larr;&nbsp;</span>Home</a>
+      <h1>Research</h1>
+    </div>
+  </section>
+  <section class="band part" id="role">
+    <div class="in">
+      <h2>{research.title}</h2>
+      <div class="intro" data-dot>
+        <p>{research.summary}</p>
+        <p class="soft">{research.role}</p>
+      </div>
+      <div class="duo" data-dot>
+        {research.boxes.map((b) => <div><h3>{b.heading}</h3><p>{b.text}</p></div>)}
+      </div>
+    </div>
+  </section>
+  <section class="band part" id="reve">
+    <div class="in" data-dot>
+      <h2>{reve.heading}</h2>
+      <h3>{reve.name}</h3>
+      <p class="soft">{reve.label}</p>
+      <p>{reve.text}</p>
+      <p><a href={project!.data.repo}>{project!.data.linkLabel}</a></p>
+      <ol class="flow" aria-label={reve.flowLabel}>
+        {reve.flow.map((step) => <li><b>{step.title}</b>{step.text}</li>)}
+      </ol>
+    </div>
+  </section>
+</Base>

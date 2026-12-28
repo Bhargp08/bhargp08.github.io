@@ -4,43 +4,19 @@ import Picture from './Picture.astro';
 import Demo from './Demo.astro';
 
 const { project } = Astro.props as { project: CollectionEntry<'projects'> };
-const { title, heading, image, rowImage, imageAlt, repo, linkLabel, demo, large } = project.data;
+const { title, heading, image, rowImage, imageAlt, repo, linkLabel, demo } = project.data;
 const { Content } = await render(project);
 ---
 <section class="band part" id={project.id}>
-  <div class="in" data-dot={large ? true : undefined}>
-    {large ? (
-      <>
-        <h3 class="lg">{heading}</h3>
-        <div class="two">
-          <div>
-            <h4>{large.internship.heading}</h4>
-            <p class="soft">{large.internship.role}</p>
-            <p>{large.internship.text}</p>
-          </div>
-          <div>
-            <h4>{large.research.heading}</h4>
-            <p class="soft">{large.research.label}</p>
-            <p>{large.research.text}</p>
-            <p><a href={repo}>{linkLabel}</a></p>
-          </div>
-        </div>
-        <ol class="flow" aria-label={large.flowLabel}>
-          {large.flow.map((step) => <li><b>{step.title}</b>{step.text}</li>)}
-        </ol>
-      </>
-    ) : (
-      <>
-        <div class="row" data-dot>
-          <figure class="pic"><Picture file={rowImage ?? image} alt={imageAlt} /></figure>
-          <div>
-            <h3>{heading ?? title}</h3>
-            <Content />
-            <p class:list={{ small: project.id === 'vc' }}><a href={repo}>{linkLabel}</a></p>
-          </div>
-        </div>
-        {demo && <Demo kind={demo} />}
-      </>
-    )}
+  <div class="in">
+    <div class="row" data-dot>
+      <figure class="pic"><Picture file={rowImage ?? image} alt={imageAlt} /></figure>
+      <div>
+        <h3>{heading ?? title}</h3>
+        <Content />
+        <p class:list={{ small: project.id === 'vc' }}><a href={repo}>{linkLabel}</a></p>
+      </div>
+    </div>
+    {demo && <Demo kind={demo} />}
   </div>
 </section>

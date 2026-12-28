@@ -19,7 +19,7 @@ export const profile = {
     ],
   },
   rightNow: [
-    { heading: 'Swartz Center, UC San Diego', line: 'Computational Neuroscience Research Intern, August 2026 to present', href: '/projects/#reve' },
+    { heading: 'Swartz Center, UC San Diego', line: 'Computational Neuroscience Research Intern, August 2026 to present', href: '/research/' },
     { heading: 'World Trade Factory', line: 'Robotics Humanoid Engineer, October 2026 to present', href: '/robotics/' },
   ],
   contact: {

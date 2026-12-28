@@ -3,7 +3,7 @@ import '../styles/tokens.css';
 import '../styles/global.css';
 import { profile } from '../data/profile';
 
-interface Props { title: string; description: string; page: 'home' | 'projects' | 'robotics' }
+interface Props { title: string; description: string; page: 'home' | 'research' | 'projects' | 'robotics' }
 const { title, description, page } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -27,8 +27,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <a class="skip" href="#main">Skip to content</a>
     <nav aria-label="Main">
       <a href="/">{profile.name}</a>
-      <a href="/projects/" aria-current={page === 'projects' ? 'page' : undefined}>Projects</a>
+      <a href="/research/" aria-current={page === 'research' ? 'page' : undefined}>Research</a>
       <a href="/robotics/" aria-current={page === 'robotics' ? 'page' : undefined}>Robotics</a>
+      <a href="/projects/" aria-current={page === 'projects' ? 'page' : undefined}>Projects</a>
       <a href="/#contact">Contact</a>
     </nav>
     <main id="main" tabindex="-1"><slot /></main>

@@ -113,9 +113,6 @@ dialog form a { display: inline-flex; align-items: center; min-height: 44px; }
 .part { padding-top: 44px; padding-bottom: 0; scroll-margin-top: 8px; }
 .part h2 { margin-bottom: 22px; }
 .part .in > p { margin-bottom: 12px; }
-.part .two { margin-top: 28px; }
-.part h4 { font-size: 21px; line-height: 1.25; }
-h3.lg { font-size: clamp(28px, 3.4vw, 42px); line-height: 1.15; }
 .flow { list-style: none; margin: 52px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .flow li { border-top: 3px solid var(--lav); padding: 16px 22px 0 0; position: relative; }
 .flow li::before { content: ''; position: absolute; top: -9px; left: 0; width: 15px; height: 15px; border-radius: 50%; background: var(--lav); }

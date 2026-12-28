@@ -25,6 +25,7 @@ The tests use the Google Chrome already installed on this computer.
 | Add a project | one new `.md` file and one image in `src/assets/images` or `src/assets/drawings` |
 | Name, hero, Right now, links, email, contact | `src/data/profile.ts` |
 | NASA box, certificates, education, skills | `src/data/background.ts` |
+| Research page | `src/data/research.ts` |
 | Robotics page | `src/data/robotics.ts` |
 | Resume | replace `public/resume.pdf`, then run `npm run resume` (macOS) |
 | Colors and fonts | `src/styles/tokens.css` |

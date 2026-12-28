@@ -1,30 +1,12 @@
 ---
 title: REVE-Model
-heading: Can a frozen EEG model spot the run-up to a seizure?
 cardLine: Testing whether EEG can show the run-up to a seizure.
 group: neuroscience
 order: 2
-size: large
 repo: https://github.com/Bhargp08/REVE-Model
 image: reve.svg
 imageAlt: Illustration of EEG traces with one window highlighted
-large:
-  internship:
-    heading: Swartz Center, UC San Diego
-    role: Computational Neuroscience Research Intern, August 2026 to present
-    text: I emailed Arnaud Delorme about my seizure prediction project, and that became a research internship. I work with him on EEG signal processing for deep learning.
-  research:
-    heading: REVE-Model
-    label: Research code
-    text: A linear head on REVE, a frozen EEG foundation model, separating the 5 minutes before a seizure from recordings without seizures. One patient (CHB-MIT chb01). Train, validation and test are split by recording file.
-  flowLabel: How the REVE experiment works
-  flow:
-    - title: Raw EEG
-      text: One patient’s recordings from the public CHB-MIT scalp EEG dataset
-    - title: Windows
-      text: Resampled to 200 Hz and cut into 10 second pieces
-    - title: Frozen encoder
-      text: REVE turns each window into features
-    - title: Linear head
-      text: Before a seizure, or a recording without one
 ---
+Testing whether EEG can show the run-up to a seizure.
+
+[More on the Research page](/research/#reve)

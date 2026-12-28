@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 
-const paths = ['/', '/projects/', '/robotics/'];
+const paths = ['/', '/research/', '/projects/', '/robotics/'];
 
 export const GET: APIRoute = ({ site }) =>
   new Response(
