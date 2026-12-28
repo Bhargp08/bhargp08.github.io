@@ -15,10 +15,9 @@ export const profile = {
     paragraphs: [
       'I’m Bharg, a first-year college student in San Jose. I work on predicting seizures from EEG, and on helping humanoid robots recognize when they aren’t sure.',
       'I’m looking for a software, neural or robotics engineering internship for summer 2027, and for research to contribute to.',
-      'Research intern at UC San Diego’s Swartz Center. First place at Party’s Multiplayer Hackathon with VC Gauntlet.',
     ],
   },
-  rightNow: [
+  experience: [
     { heading: 'Swartz Center, UC San Diego', line: 'Computational Neuroscience Research Intern, August 2026 to present', href: '/research/' },
     { heading: 'World Trade Factory', line: 'Robotics Humanoid Engineer, October 2026 to present', href: '/robotics/' },
   ],

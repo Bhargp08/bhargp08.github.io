@@ -41,15 +41,15 @@ footer { padding: 22px var(--side); color: var(--soft); font-size: 15px; }
 .sig { position: absolute; right: var(--side); bottom: 8px; display: flex; align-items: center; gap: 14px; font-size: 14px; color: var(--soft); }
 .sig button { min-width: 64px; min-height: 44px; padding: 0 14px; background: var(--deep); color: var(--bone); border: 1px solid var(--line); border-radius: 4px; font: inherit; cursor: pointer; }
 
-/* Home sections. The gap above "Right now" matches the gap above "Projects". */
-#right-now { padding-top: clamp(44px, 5.625vw, 72px); padding-bottom: 40px; }
+/* Home sections. The gap above "Experience" matches the gap above "Projects". */
+#experience { padding-top: clamp(44px, 5.625vw, 72px); padding-bottom: 40px; }
 #projects { padding-top: clamp(34px, 3.1vw, 40px); }
-#right-now h2, #projects h2 { text-align: center; }
+#experience h2, #projects h2 { text-align: center; }
 .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 6vw; margin-top: 44px; }
 .two > div { display: grid; gap: 14px; align-content: start; }
-#right-now .two { max-width: 900px; margin-inline: auto; text-align: center; }
-#right-now .two > div { justify-items: center; }
-#right-now .go { justify-self: center; }
+#experience .two { max-width: 900px; margin-inline: auto; text-align: center; }
+#experience .two > div { justify-items: center; }
+#experience .go { justify-self: center; }
 
 /* Project cards */
 .cards { max-width: 900px; margin: 26px auto 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 28px; }
