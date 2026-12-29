@@ -42,7 +42,7 @@ const COPY = {
     'First place at a hackathon: AI agents debate your startup idea.', 'Testing whether EEG can show the run-up to a seizure.',
     'Finds sleep stages in brain recordings without labels.', 'A small language for describing and simulating neurons.',
     'A browser game that measures planning against habit.', 'Compares how mice and neural networks see images.',
-    'A self-experiment on sleep and thinking.', 'Answers questions using what was true on a given date.',
+    'Seizure forecasting from raw EEG, and the data leak I caught.', 'Answers questions using what was true on a given date.',
     'NASA Ames Research Center', 'Astrobiology Student Intern Program Award, May 2025', 'Red Bluff, California, August 2024 to May 2025',
     'I collaborated with a NASA research team on a planetary analog study comparing Lassen Volcanic National Park geology to Mars surface conditions, collecting and analyzing field data.',
     'Summer STEM Academic Superstar Award, June 2024', 'Object Detection for Self-Driving Cars, June 2025', 'Introduction to Programming with Python',
@@ -77,8 +77,8 @@ const COPY = {
     'Recovery check: across 100 simulated participants, the planning weight was recovered with r = 0.72 at 400 trials and r = 0.64 at 200.',
     'When a mouse looks at a picture, how much of its brain response can a neural network predict?',
     'The pipeline is built to compare six visual areas, using public Allen Brain Observatory data, with the layers of ResNet-18.',
-    'Does a short night change how well I think? MindBench is a set of short browser tasks I plan to do twice a day for 21 days.',
-    'The analysis plan is written down in advance. The main measures are working memory and word recall.',
+    'An end-to-end seizure forecasting prototype I built solo', 'The gain was a data leak, so I threw it out.',
+    'It is a research prototype, not a medical device, and cannot warn of seizures.',
     'VC Gauntlet won first place', 'Six AI agents sit as an investment committee. You submit a startup idea, they debate it live, and they reach a verdict.',
     'I built it with Dev Patel at the Multiplayer Hackathon by Party in October 2026. The repository also holds a separate pipeline that collects public startup data.',
     'Websites change, and old pages stay online. Knowledge Engine keeps each dated copy of a site separate, so it can answer with what was current on a given date.',
@@ -116,7 +116,7 @@ test('approved copy appears exactly, with no em dashes or excluded projects', as
     }
     const html = await page.content();
     assert.ok(!html.includes('—'), `${path} has an em dash`);
-    for (const word of ['SeizureCast', 'CashPilot', 'coMind', 'autodiff', 'DigiBloom'])
+    for (const word of ['CashPilot', 'coMind', 'autodiff', 'DigiBloom'])
       assert.ok(!html.toLowerCase().includes(word.toLowerCase()), `${path} mentions ${word}`);
     await context.close();
   }
