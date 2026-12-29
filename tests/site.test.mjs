@@ -78,7 +78,6 @@ const COPY = {
     'When a mouse looks at a picture, how much of its brain response can a neural network predict?',
     'The pipeline is built to compare six visual areas, using public Allen Brain Observatory data, with the layers of ResNet-18.',
     'An end-to-end seizure forecasting prototype I built solo', 'The gain was a data leak, so I threw it out.',
-    'It is a research prototype, not a medical device, and cannot warn of seizures.',
     'VC Gauntlet won first place', 'Six AI agents sit as an investment committee. You submit a startup idea, they debate it live, and they reach a verdict.',
     'I built it with Dev Patel at the Multiplayer Hackathon by Party in October 2026. The repository also holds a separate pipeline that collects public startup data.',
     'Websites change, and old pages stay online. Knowledge Engine keeps each dated copy of a site separate, so it can answer with what was current on a given date.',

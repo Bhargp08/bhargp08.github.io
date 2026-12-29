@@ -16,4 +16,4 @@ An end-to-end seizure forecasting prototype I built solo, from raw scalp EEG to 
 
 **The experiments:** I tried longer context, simpler features, direction-invariant features, pretrained EEG embeddings and a longer warning horizon, with the pass mark set before each run.
 
-<p class="soft">Where it stands: median AUROC is 0.544 on patients the model never saw (0.5 is chance) and 0.450 on adults from another hospital. It is a research prototype, not a medical device, and cannot warn of seizures.</p>
+<p class="soft">Where it stands: median AUROC is 0.544 on patients the model never saw (0.5 is chance) and 0.450 on adults from another hospital.</p>
