@@ -85,7 +85,7 @@ const COPY = {
     'The Engineer judges whether it can be built. It looks at dependencies, what could break and what to build or test first.',
     'The Red Team attacks the other agents’ reasoning, not your idea. It quotes a weak claim from each one, when it finds one, and looks for contradictions. The code then takes points off for verified flaws, and each agent has to defend its score or lower it.',
     'The Chair makes the final call: go, pivot or kill. It weighs the evidence instead of averaging the scores, then lists three risks that could kill the idea, a test to run within seven days and a small first version to build within 72 hours.',
-    'I built it at the Multiplayer Hackathon by Party in October 2026. The repository also holds a separate pipeline that collects public startup data.',
+    'I built this at the Multiplayer Hackathon by Party in October 2026 and won first place.', 'The repository also holds a separate pipeline that collects public startup data.',
     'Websites change, and old pages stay online. Knowledge Engine keeps each dated copy of a site separate, so it can answer with what was current on a given date.',
     'It ranks passages, names its source page, flags pages that disagree and declines some questions the site does not cover.',
     'Try it: how sticky is a sleep stage?', 'Drag the slider to the right. The model starts to expect each stage to last, so the jumpy line settles into blocks.',

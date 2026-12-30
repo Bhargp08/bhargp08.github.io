@@ -10,6 +10,8 @@ image: vc.svg
 imageAlt: Illustration of six agents and three possible verdicts
 ---
 
+I built this at the Multiplayer Hackathon by Party in October 2026 and won first place.
+
 Six AI agents sit as an investment committee. You submit a startup idea, they debate it live, and they reach a verdict.
 
 **The VC** asks whether the idea could become a venture-scale company. It looks at market size, business model and how you would reach your first 100 users, then says invest, maybe or pass.
@@ -24,4 +26,4 @@ Six AI agents sit as an investment committee. You submit a startup idea, they de
 
 **The Chair** makes the final call: go, pivot or kill. It weighs the evidence instead of averaging the scores, then lists three risks that could kill the idea, a test to run within seven days and a small first version to build within 72 hours.
 
-I built it at the Multiplayer Hackathon by Party in October 2026. The repository also holds a separate pipeline that collects public startup data.
+The repository also holds a separate pipeline that collects public startup data.
