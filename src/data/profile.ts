@@ -13,11 +13,11 @@ export const profile = {
   hero: {
     title: 'I build and stress-test AI for brain signals and robots.',
     paragraphs: [
-      'First-year student in San Jose, researching seizure prediction with UC San Diego’s Swartz Center and building safety software for a simulated humanoid. Hackathon winner. Seeking a summer 2027 internship in machine learning or robotics software.',
+      'First-year student in San Jose, building safety software for a simulated humanoid. Previously researched seizure prediction with UC San Diego’s Swartz Center. Hackathon winner. Seeking a summer 2027 internship in machine learning or robotics software.',
     ],
   },
   experience: [
-    { heading: 'Swartz Center, UC San Diego', line: 'Computational Neuroscience Research Intern, August 2026 to present', did: 'I build models that look for the minutes before a seizure in scalp EEG, using pretrained models like REVE.', href: '/research/' },
+    { heading: 'Swartz Center, UC San Diego', line: 'Computational Neuroscience Research Intern, August 2026 to December 2026', did: 'I built models that looked for the minutes before a seizure in scalp EEG, using pretrained models like REVE.', href: '/research/' },
     { heading: 'World Trade Factory', line: 'Robotics Humanoid Engineer, October 2026 to present', did: 'I work with a robotics team on safety software for a simulated humanoid, so it holds back when it isn’t sure.', href: '/robotics/' },
   ],
   contact: {

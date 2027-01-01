@@ -34,12 +34,12 @@ const flat = (s) => s.replace(/\s+/g, ' ');
 const COPY = {
   '/': [
     'I build and stress-test AI for brain signals and robots.',
-    'First-year student in San Jose, researching seizure prediction with UC San Diego’s Swartz Center and building safety software for a simulated humanoid. Hackathon winner. Seeking a summer 2027 internship in machine learning or robotics software.',
+    'First-year student in San Jose, building safety software for a simulated humanoid. Previously researched seizure prediction with UC San Diego’s Swartz Center. Hackathon winner. Seeking a summer 2027 internship in machine learning or robotics software.',
     'Resume', 'Get in touch', 'See the work', 'Experience',
-    'I build models that look for the minutes before a seizure in scalp EEG, using pretrained models like REVE.',
+    'I built models that looked for the minutes before a seizure in scalp EEG, using pretrained models like REVE.',
     'I work with a robotics team on safety software for a simulated humanoid, so it holds back when it isn’t sure.',
     'Read the case study', 'Try the demo', 'More',
-    'Swartz Center, UC San Diego', 'Computational Neuroscience Research Intern, August 2026 to present',
+    'Swartz Center, UC San Diego', 'Computational Neuroscience Research Intern, August 2026 to December 2026',
     'World Trade Factory', 'Robotics Humanoid Engineer, October 2026 to present',
     'First place at a hackathon: AI agents debate your startup idea.', 'Testing whether EEG can show the run-up to a seizure.',
     'Finds sleep stages in brain recordings without labels.', 'A small language for describing and simulating neurons.',
@@ -58,8 +58,8 @@ const COPY = {
     'bhargdb@gmail.com', 'Click the email to copy it.', 'LinkedIn', 'GitHub', 'Resume', 'Download PDF', 'Bharg Patel, San Jose, California',
   ],
   '/research/': [
-    'Swartz Center, UC San Diego', 'Computational Neuroscience Research Intern, August 2026 to present',
-    'At the Swartz Center I work on EEG signal processing for deep learning, focused on seizure prediction.',
+    'Swartz Center, UC San Diego', 'Computational Neuroscience Research Intern, August 2026 to December 2026',
+    'At the Swartz Center I worked on EEG signal processing for deep learning, focused on seizure prediction.',
     'Seizure Prediction', 'classifying segments of EEG as preictal or interictal',
     'Foundation Models', 'instead of training everything from scratch.',
     'Can a frozen EEG model spot the run-up to a seizure?',
@@ -101,8 +101,8 @@ const COPY = {
   '/robotics/': [
     'When should a robot act, and when should it hold back?', 'Teaching robots to say “I’m not sure”',
     'At World Trade Factory I work on safety software for a simulated humanoid robot.', 'Robotics Humanoid Engineer, October 2026 to present',
-    'Confidence and Safety', 'I build the confidence and safety layer in Python, using MuJoCo simulation, so a robot knows when not to trust its own predictions. That means calibrating probabilities so stated confidence matches what actually happens, monitoring sensor health and drift, testing grasp success in simulation, and adding gates that fail closed, so the robot holds back instead of guessing.',
-    'Simulator to Hardware', 'I also define the software boundary between the robot’s decision and safety code and its body, so one interface can work for both the simulator and a physical humanoid. That covers the core data types, the safety rules that must always hold, the fail-closed checks, and the open questions to settle before anything runs on real hardware.',
+    'Confidence and Safety', 'I build Python tools that help a simulated robot judge its confidence and hold back when it is unsure, and I test that decision-making in MuJoCo simulation.',
+    'Working in a Team', 'I work with a robotics team, shipping reviewed pull requests with automated tests.',
     'The code is private under a confidentiality agreement.', 'Try it: how sure should a robot be before it acts?',
     'Drag the slider. Each dot is a possible grasp, placed by the robot’s predicted chance of success. Filled dots would work and hollow dots would fail. Raise the bar and the robot makes fewer wrong calls, but leaves more undecided. Coral dots are wrong calls.',
     'Don’t grasp', 'Hold back', 'Grasp', 'decided', 'held back', 'wrong calls',
