@@ -13,7 +13,7 @@ export const profile = {
   hero: {
     title: 'I build and stress-test AI for brain signals and robots.',
     paragraphs: [
-      'First-year student in San Jose, building safety software for a simulated humanoid. Previously researched seizure prediction with UC San Diego’s Swartz Center. Hackathon winner. Seeking a summer 2027 internship in machine learning or robotics software.',
+      'First-year student in San Jose, building safety software for a simulated humanoid. Previously researched seizure prediction with UC San Diego’s Swartz Center. Hackathon winner. Seeking an internship in machine learning or robotics software.',
     ],
   },
   experience: [

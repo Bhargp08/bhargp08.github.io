@@ -52,14 +52,14 @@ const more = projects.filter((p) => !p.data.featured);
             <p class="soft">{nasa.where}</p>
             <p>{nasa.text}</p>
           </div>
-          <Certificates />
-        </div>
-        <div>
           <section>
             <h3>Education</h3>
             <p>{education.schools[0]}<br />{education.schools[1]}</p>
             <p>{education.plan}</p>
           </section>
+        </div>
+        <div>
+          <Certificates />
           <section>
             <h3>Technical Skills</h3>
             {skills.map((s) => <p><b>{s.group}:</b> {s.items}</p>)}
