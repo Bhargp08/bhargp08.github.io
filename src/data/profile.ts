@@ -17,8 +17,8 @@ export const profile = {
     ],
   },
   experience: [
-    { heading: 'Swartz Center, UC San Diego', line: 'Computational Neuroscience Research Intern, August 2026 to December 2026', did: 'I built models that looked for the minutes before a seizure in scalp EEG, using pretrained models like REVE.', href: '/research/' },
     { heading: 'World Trade Factory', line: 'Robotics Humanoid Engineer, October 2026 to present', did: 'I work with a robotics team on safety software for a simulated humanoid, so it holds back when it isn’t sure.', href: '/robotics/' },
+    { heading: 'Swartz Center, UC San Diego', line: 'Computational Neuroscience Research Intern, August 2026 to December 2026', did: 'I built models that looked for the minutes before a seizure in scalp EEG, using pretrained models like REVE.', href: '/research/' },
   ],
   contact: {
     title: 'Let’s work together',

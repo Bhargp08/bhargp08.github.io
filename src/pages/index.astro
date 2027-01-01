@@ -17,7 +17,7 @@ const more = projects.filter((p) => !p.data.featured);
   <section class="band" id="experience">
     <div class="in">
       <h2>Experience</h2>
-      <div class="two" data-dot>
+      <div class="jobs" data-dot>
         {profile.experience.map((r) => (
           <div>
             <h3>{r.heading}</h3>
@@ -26,6 +26,12 @@ const more = projects.filter((p) => !p.data.featured);
             <a class="go" href={r.href}>Learn more<span aria-hidden="true">&nbsp;&rarr;</span></a>
           </div>
         ))}
+        <div>
+          <h3>{nasa.org}</h3>
+          <p class="soft">{nasa.role}</p>
+          <p class="soft">{nasa.where}</p>
+          <p>{nasa.text}</p>
+        </div>
       </div>
     </div>
   </section>
@@ -46,23 +52,20 @@ const more = projects.filter((p) => !p.data.featured);
       <h2>Background</h2>
       <div class="bg">
         <div>
-          <div class="award">
-            <p class="org">{nasa.org}</p>
-            <p>{nasa.role}</p>
-            <p class="soft">{nasa.where}</p>
-            <p>{nasa.text}</p>
-          </div>
           <section>
             <h3>Education</h3>
             <p>{education.schools[0]}<br />{education.schools[1]}</p>
             <p>{education.plan}</p>
           </section>
-        </div>
-        <div>
-          <Certificates />
           <section>
             <h3>Technical Skills</h3>
             {skills.map((s) => <p><b>{s.group}:</b> {s.items}</p>)}
+          </section>
+        </div>
+        <div>
+          <section>
+            <h3>Certificates</h3>
+            <Certificates />
           </section>
         </div>
       </div>
