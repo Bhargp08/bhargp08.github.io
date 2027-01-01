@@ -30,14 +30,14 @@ The tests use the Google Chrome already installed on this computer.
 | Resume | replace `public/resume.pdf`, then run `npm run resume` (macOS) |
 | Colors and fonts | `src/styles/tokens.css` |
 
-`order` in a project file sets both the home card order and the order inside its group.
+In a project file, `featured: true` puts it in the home page's top row, and `order` sets its place.
 The site does not update itself when a project repository changes.
 The tests in `tests/site.test.mjs` hold the approved copy, so update them when the copy changes.
 
 ## Rules
 
-- No home address anywhere. The phone number is allowed in the resume only (decided 2026-12-27), never in pages, source files or commit messages.
-- The resume PDF is committed, so the number stays in Git history unless that history is rewritten.
+- No home address anywhere. No phone number in the public resume (decided 2027-01-01), pages, source files or commit messages.
+- Earlier versions of the resume PDF had the number, so it stays in Git history unless that history is rewritten.
 - Never invent facts. No em dashes in site copy.
 - World Trade Factory work stays high level and results are described as simulated.
 

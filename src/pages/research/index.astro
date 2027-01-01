@@ -31,6 +31,7 @@ const project = await getEntry('projects', 'reve');
       <h3>{reve.name}</h3>
       <p class="soft">{reve.label}</p>
       <p>{reve.text}</p>
+      <p class="soft">{reve.status}</p>
       <p><a href={project!.data.repo}>{project!.data.linkLabel}</a></p>
       <ol class="flow" aria-label={reve.flowLabel}>
         {reve.flow.map((step) => <li><b>{step.title}</b>{step.text}</li>)}

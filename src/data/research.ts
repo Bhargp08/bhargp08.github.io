@@ -17,6 +17,7 @@ export const research = {
     name: 'REVE-Model',
     label: 'Research code',
     text: 'A linear head on REVE, a frozen EEG foundation model, separating the 5 minutes before a seizure from recordings without seizures. One patient (CHB-MIT chb01). Train, validation and test are split by recording file.',
+    status: 'No result yet: the code is written but has not scored the test set. One problem to fix first: every before-seizure window comes from a file with a seizure, and every other window from a file without one, so the model could learn the difference between recordings rather than a warning sign.',
     flowLabel: 'How the REVE experiment works',
     flow: [
       { title: 'Raw EEG', text: 'One patient’s recordings from the public CHB-MIT scalp EEG dataset' },

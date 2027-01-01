@@ -3,13 +3,14 @@ import type { CollectionEntry } from 'astro:content';
 import Picture from './Picture.astro';
 
 const { project } = Astro.props as { project: CollectionEntry<'projects'> };
-const { title, cardLine, image, imageAlt } = project.data;
+const { title, cardLine, image, imageAlt, live, story } = project.data;
 ---
 <li>
-  <a href={`/projects/#${project.id}`}>
+  <a class="main" href={story ?? `/projects/#${project.id}`}>
     <span class="shot"><Picture file={image} alt={imageAlt} /></span>
     <h3>{title}</h3>
     <p>{cardLine}</p>
-    <span class="go">Learn more<span aria-hidden="true">&nbsp;&rarr;</span></span>
+    <span class="go">{story ? 'Read the case study' : 'Learn more'}<span aria-hidden="true">&nbsp;&rarr;</span></span>
   </a>
+  {live && <a class="go live" href={live} target="_blank" rel="noopener">Try the demo<span class="sr-only"> of {title}</span><span aria-hidden="true">&nbsp;&nearr;</span></a>}
 </li>

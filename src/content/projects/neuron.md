@@ -1,11 +1,11 @@
 ---
 title: NeuronLab
 cardLine: A small language for describing and simulating neurons.
-group: neuroscience
-order: 4
+featured: true
+order: 3
 repo: https://github.com/Bhargp08/NeuronLab
-image: neuron.svg
-imageAlt: Simulated spike train from the Izhikevich example
+image: neuron.png
+imageAlt: Voltage of Hodgkin-Huxley and Izhikevich neurons simulated with NeuronLab
 demo: neuron
 ---
 

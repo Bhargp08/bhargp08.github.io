@@ -1,7 +1,6 @@
 ---
 title: Knowledge Engine
 cardLine: Answers questions using what was true on a given date.
-group: ai
 order: 8
 repo: https://github.com/Bhargp08/knowledge-engine
 image: knowledge.svg

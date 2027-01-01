@@ -1,0 +1,75 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../../layouts/Base.astro';
+import eeg from '../../../assets/images/seizurecast-eeg.png';
+import { casestudy as c } from '../../../data/casestudy';
+
+// The dot axis runs from 0.45 to 0.65 so small differences can be seen. Chance is marked.
+const at = (v: number) => `${((v - 0.45) / 0.2) * 100}%`;
+---
+<Base title="SeizureCast case study | Bharg Patel" description={c.summary} page="projects">
+  <article class="case">
+    <section class="band top">
+      <div class="in">
+        <a class="go back" href="/projects/"><span aria-hidden="true">&larr;&nbsp;</span>Projects</a>
+        <p class="soft">SeizureCast case study</p>
+        <h1>{c.title}</h1>
+        <p>{c.summary}</p>
+      </div>
+    </section>
+    <section class="band part">
+      <div class="in" data-dot>
+        <h2>Question</h2>
+        <p>{c.question}</p>
+      </div>
+    </section>
+    <section class="band part">
+      <div class="in" data-dot>
+        <h2>Method</h2>
+        <p>{c.method}</p>
+      </div>
+    </section>
+    <section class="band part">
+      <div class="in" data-dot>
+        <h2>Mistake</h2>
+        {c.mistake.map((text) => <p>{text}</p>)}
+        <p>{c.checks}</p>
+        <figure class="dots">
+          <figcaption>{c.chartTitle}</figcaption>
+          <ul>
+            {c.chart.map((row) => (
+              <li class={row.kind}>
+                <span class="name">{row.label}</span>
+                <span class="track" aria-hidden="true"><i class="chance" style={`left:${at(0.5)}`}></i><i class="dot" style={`left:${at(row.value)}`}></i></span>
+                <span class="value">{row.value.toFixed(3)}</span>
+              </li>
+            ))}
+          </ul>
+          <p class="small soft">The dashed line is chance. The axis runs from 0.45 to 0.65.</p>
+        </figure>
+      </div>
+    </section>
+    <section class="band part">
+      <div class="in" data-dot>
+        <h2>Result</h2>
+        <p>{c.result}</p>
+      </div>
+    </section>
+    <section class="band part">
+      <div class="in" data-dot>
+        <h2>Lesson</h2>
+        <p>{c.lesson}</p>
+        <figure class="shot">
+          <Image src={eeg} alt="Eighteen channels of scalp EEG in the SeizureCast replay demo" widths={[640, 960, 1352]} sizes="(max-width: 960px) 92vw, 900px" />
+          <figcaption class="small soft">The replay demo, showing a recording from the public CHB-MIT dataset.</figcaption>
+        </figure>
+        <p class="rowlinks">
+          <a href="https://huggingface.co/spaces/Bhargp08/SeizureCast" target="_blank" rel="noopener">Try the demo</a>
+          <a href="https://github.com/Bhargp08/SeizureCast/blob/main/docs/long_context.md">Read the full analysis</a>
+          <a href="https://github.com/Bhargp08/SeizureCast">View the code</a>
+        </p>
+        <p class="small soft">A research prototype, not a medical device. It cannot warn of seizures.</p>
+      </div>
+    </section>
+  </article>
+</Base>

@@ -35,6 +35,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       <a href="/robotics/" aria-current={page === 'robotics' ? 'page' : undefined}>Robotics</a>
       <a href="/projects/" aria-current={page === 'projects' ? 'page' : undefined}>Projects</a>
       <a href="/#contact">Contact</a>
+      <a href={profile.links.resume} target="_blank" rel="noopener">Resume</a>
     </nav>
     <main id="main" tabindex="-1"><slot /></main>
     <footer>{profile.footer}</footer>

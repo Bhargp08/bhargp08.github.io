@@ -9,6 +9,8 @@ import { profile } from '../data/profile';
 import { nasa, education, skills } from '../data/background';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const featured = projects.filter((p) => p.data.featured);
+const more = projects.filter((p) => !p.data.featured);
 ---
 <Base title={profile.name} description={profile.description} page="home">
   <Hero />
@@ -20,6 +22,7 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
           <div>
             <h3>{r.heading}</h3>
             <p class="soft">{r.line}</p>
+            <p>{r.did}</p>
             <a class="go" href={r.href}>Learn more<span aria-hidden="true">&nbsp;&rarr;</span></a>
           </div>
         ))}
@@ -29,7 +32,13 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
   <section class="band" id="projects">
     <div class="in">
       <h2>Projects</h2>
-      <ul class="cards" data-dot="rows">{projects.map((project) => <ProjectCard project={project} />)}</ul>
+      <ul class="cards" data-dot="rows">{featured.map((project) => <ProjectCard project={project} />)}</ul>
+      <div class="more" data-dot>
+        <h3>More</h3>
+        <ul>
+          {more.map((p) => <li><a href={`/projects/#${p.id}`}><b>{p.data.title}</b><span>{p.data.cardLine}</span></a></li>)}
+        </ul>
+      </div>
     </div>
   </section>
   <section class="band" id="background">
@@ -39,7 +48,7 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
         <div>
           <div class="award">
             <p class="org">{nasa.org}</p>
-            <p>{nasa.award}</p>
+            <p>{nasa.role}</p>
             <p class="soft">{nasa.where}</p>
             <p>{nasa.text}</p>
           </div>

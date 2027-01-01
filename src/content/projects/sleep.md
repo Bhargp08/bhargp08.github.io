@@ -1,8 +1,7 @@
 ---
 title: SleepStates
 cardLine: Finds sleep stages in brain recordings without labels.
-group: neuroscience
-order: 3
+order: 5
 repo: https://github.com/Bhargp08/SleepStates
 image: sleep.svg
 imageAlt: Sleep stage chart decoded from synthetic data

@@ -2,12 +2,12 @@
 title: VC Gauntlet
 heading: VC Gauntlet won first place
 cardLine: "First place at a hackathon: AI agents debate your startup idea."
-group: ai
-order: 1
+featured: true
+order: 2
 repo: https://github.com/Bhargp08/VC-Gauntlet
 linkLabel: View code
-image: vc.svg
-imageAlt: Illustration of six agents and three possible verdicts
+image: vc.png
+imageAlt: VC Gauntlet running on sample data, with a score card for each of the six agents
 ---
 
 I built this at the Multiplayer Hackathon by Party in October 2026 and won first place.

@@ -13,9 +13,9 @@ const items = await Promise.all(
 ---
 <div class="certs">
   {items.map((c) => (
-    <figure class:list={['cert', c.layout]}>
+    <figure class="cert">
       <button type="button" class="zoom" aria-label={`Enlarge: ${c.alt}`} aria-haspopup="dialog" data-full={c.full.src}>
-        <Image src={c.src} alt={c.alt} widths={[280, 480, 700]} sizes="(max-width: 560px) 92vw, 300px" />
+        <Image src={c.src} alt={c.alt} widths={[240, 480]} sizes="200px" />
       </button>
       <figcaption><b>{c.title}</b>{c.line}</figcaption>
     </figure>

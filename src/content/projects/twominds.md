@@ -1,8 +1,7 @@
 ---
 title: TwoMinds
 cardLine: A browser game that measures planning against habit.
-group: neuroscience
-order: 5
+order: 6
 repo: https://github.com/Bhargp08/TwoMinds
 image: twominds.jpg
 imageAlt: "TwoMinds task screen: arrived at the red planet, choose an alien"

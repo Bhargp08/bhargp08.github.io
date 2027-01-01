@@ -1,13 +1,16 @@
 ---
 import { profile } from '../data/profile';
 const { title, paragraphs } = profile.hero;
+// "stress-test" stays on one line.
+const heading = title.replace('stress-test', '<span class="nw">stress-test</span>');
 ---
 <header class="hero">
   <div class="txt">
-    <h1>{title}</h1>
+    <h1 set:html={heading} />
     {paragraphs.map((text) => <p>{text}</p>)}
     <div class="acts">
-      <a class="btn" href="#contact">Get in touch</a>
+      <a class="btn" href={profile.links.resume} target="_blank" rel="noopener">Resume</a>
+      <a class="btn line" href="#contact">Get in touch</a>
       <a class="btn line" href="#projects">See the work</a>
     </div>
   </div>

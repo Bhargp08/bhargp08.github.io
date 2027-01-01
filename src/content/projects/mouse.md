@@ -1,8 +1,7 @@
 ---
 title: MouseVision
 cardLine: Compares how mice and neural networks see images.
-group: neuroscience
-order: 6
+order: 7
 repo: https://github.com/Bhargp08/MouseVision
 image: mouse.svg
 rowImage: mouse-full.svg

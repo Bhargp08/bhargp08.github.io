@@ -5,8 +5,8 @@ import ProjectRow from '../../components/ProjectRow.astro';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const groups = [
-  { key: 'neuroscience', title: 'Neuroscience' },
-  { key: 'ai', title: 'AI systems' },
+  { featured: true, title: 'Featured' },
+  { featured: false, title: 'More' },
 ];
 const intro = 'Brain signals, neuron models, behavior and AI tools.';
 ---
@@ -21,7 +21,7 @@ const intro = 'Brain signals, neuron models, behavior and AI tools.';
   {groups.map((g) => (
     <>
       <div class="grp"><h2>{g.title}</h2></div>
-      {projects.filter((p) => p.data.group === g.key).map((project) => <ProjectRow project={project} />)}
+      {projects.filter((p) => p.data.featured === g.featured).map((project) => <ProjectRow project={project} />)}
     </>
   ))}
 </Base>

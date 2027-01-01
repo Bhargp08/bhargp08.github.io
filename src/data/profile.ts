@@ -2,7 +2,7 @@ export const profile = {
   name: 'Bharg Patel',
   footer: 'Bharg Patel, San Jose, California',
   description:
-    'Bharg Patel: college student working on EEG seizure prediction and robot safety. Seeking a summer 2027 software, neural or robotics engineering internship.',
+    'Bharg Patel: first-year student working on seizure prediction and robot safety. Seeking a summer 2027 internship in machine learning or robotics software.',
   ogDescription: 'EEG research, robot safety and software projects.',
   email: 'bhargdb@gmail.com',
   links: {
@@ -11,20 +11,19 @@ export const profile = {
     resume: '/resume.pdf',
   },
   hero: {
-    title: 'Building AI systems for the brain and for robots',
+    title: 'I build and stress-test AI for brain signals and robots.',
     paragraphs: [
-      'I’m Bharg, a first-year college student in San Jose. I work on predicting seizures from EEG, and on helping humanoid robots recognize when they aren’t sure.',
-      'I’m looking for a software, neural or robotics engineering internship for summer 2027, and for research to contribute to.',
+      'First-year student in San Jose, researching seizure prediction with UC San Diego’s Swartz Center and building safety software for a simulated humanoid. Hackathon winner. Seeking a summer 2027 internship in machine learning or robotics software.',
     ],
   },
   experience: [
-    { heading: 'Swartz Center, UC San Diego', line: 'Computational Neuroscience Research Intern, August 2026 to present', href: '/research/' },
-    { heading: 'World Trade Factory', line: 'Robotics Humanoid Engineer, October 2026 to present', href: '/robotics/' },
+    { heading: 'Swartz Center, UC San Diego', line: 'Computational Neuroscience Research Intern, August 2026 to present', did: 'I build models that look for the minutes before a seizure in scalp EEG, using pretrained models like REVE.', href: '/research/' },
+    { heading: 'World Trade Factory', line: 'Robotics Humanoid Engineer, October 2026 to present', did: 'I work with a robotics team on safety software for a simulated humanoid, so it holds back when it isn’t sure.', href: '/robotics/' },
   ],
   contact: {
     title: 'Let’s work together',
     asks: [
-      { heading: 'Hiring interns?', text: 'I’m looking for a software, neural or robotics engineering internship.' },
+      { heading: 'Hiring interns?', text: 'I’m looking for a summer 2027 internship in machine learning or robotics software.' },
       { heading: 'Running a lab or research project?', text: 'I’d like to contribute to work on EEG, neurotechnology, or robots that handle uncertainty well.' },
     ],
   },

@@ -8,7 +8,7 @@ import { chromium } from 'playwright-core';
 import AxeBuilder from '@axe-core/playwright';
 import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs';
 
-const PAGES = ['/', '/research/', '/projects/', '/robotics/'];
+const PAGES = ['/', '/research/', '/projects/', '/robotics/', '/projects/seizurecast/'];
 let server, browser, base;
 
 before(async () => {
@@ -30,28 +30,30 @@ async function open(path, options = {}) {
 }
 const flat = (s) => s.replace(/\s+/g, ' ');
 
-// Copy from SPEC.md section 4.
+// Copy from SPEC.md section 4, as revised on 2027-01-01.
 const COPY = {
   '/': [
-    'Building AI systems for the brain and for robots',
-    'I’m Bharg, a first-year college student in San Jose. I work on predicting seizures from EEG, and on helping humanoid robots recognize when they aren’t sure.',
-    'I’m looking for a software, neural or robotics engineering internship for summer 2027, and for research to contribute to.',
-    'Get in touch', 'See the work', 'Experience',
+    'I build and stress-test AI for brain signals and robots.',
+    'First-year student in San Jose, researching seizure prediction with UC San Diego’s Swartz Center and building safety software for a simulated humanoid. Hackathon winner. Seeking a summer 2027 internship in machine learning or robotics software.',
+    'Resume', 'Get in touch', 'See the work', 'Experience',
+    'I build models that look for the minutes before a seizure in scalp EEG, using pretrained models like REVE.',
+    'I work with a robotics team on safety software for a simulated humanoid, so it holds back when it isn’t sure.',
+    'Read the case study', 'Try the demo', 'More',
     'Swartz Center, UC San Diego', 'Computational Neuroscience Research Intern, August 2026 to present',
     'World Trade Factory', 'Robotics Humanoid Engineer, October 2026 to present',
     'First place at a hackathon: AI agents debate your startup idea.', 'Testing whether EEG can show the run-up to a seizure.',
     'Finds sleep stages in brain recordings without labels.', 'A small language for describing and simulating neurons.',
     'A browser game that measures planning against habit.', 'Compares how mice and neural networks see images.',
-    'Seizure forecasting from raw EEG, and the data leak I caught.', 'Answers questions using what was true on a given date.',
-    'NASA Ames Research Center', 'Astrobiology Student Intern Program Award, May 2025', 'Red Bluff, California, August 2024 to May 2025',
+    'Seizure forecasting from raw EEG, and the inflated result I caught.', 'Answers questions using what was true on a given date.',
+    'NASA Ames Research Center', 'Astrobiology Student Intern', 'Astrobiology Student Intern Program, Red Bluff, California, August 2024 to May 2025',
     'I collaborated with a NASA research team on a planetary analog study comparing Lassen Volcanic National Park geology to Mars surface conditions, collecting and analyzing field data.',
     'Summer STEM Academic Superstar Award, June 2024', 'Object Detection for Self-Driving Cars, June 2025', 'Introduction to Programming with Python',
     'Evergreen Valley College, computer science, since August 2026', 'San Jose City College, cognitive science, since August 2026',
     'I plan to transfer in fall 2027 for a B.S. in cognitive science and electrical engineering, and to graduate in May 2030.',
-    'Python, TypeScript, JavaScript, SQL, Java, HTML/CSS, MATLAB',
+    'Python, TypeScript, JavaScript, SQL, Java, C, C++, HTML/CSS, MATLAB',
     'PyTorch, TensorFlow, Hugging Face, NumPy, SciPy, pandas, scikit-learn, PyMC, MNE, YASA, AllenSDK, ROS2, MuJoCo',
-    'React, Vite, Node.js, FastAPI, Streamlit', 'Git, GitHub Actions, Docker, pytest, Google Cloud Platform, n8n, VS Code, Visual Studio',
-    'Let’s work together', 'Hiring interns?', 'I’m looking for a software, neural or robotics engineering internship.',
+    'React, Vite, Node.js, FastAPI, Streamlit', 'Git, GitHub Actions, Docker, pytest, Google Cloud Platform, n8n',
+    'Let’s work together', 'Hiring interns?', 'I’m looking for a summer 2027 internship in machine learning or robotics software.',
     'Running a lab or research project?', 'I’d like to contribute to work on EEG, neurotechnology, or robots that handle uncertainty well.',
     'bhargdb@gmail.com', 'Click the email to copy it.', 'LinkedIn', 'GitHub', 'Resume', 'Download PDF', 'Bharg Patel, San Jose, California',
   ],
@@ -64,9 +66,10 @@ const COPY = {
     'Research code', 'A linear head on REVE, a frozen EEG foundation model, separating the 5 minutes before a seizure from recordings without seizures. One patient (CHB-MIT chb01). Train, validation and test are split by recording file.',
     'Raw EEG', 'One patient’s recordings from the public CHB-MIT scalp EEG dataset', 'Resampled to 200 Hz and cut into 10 second pieces',
     'REVE turns each window into features', 'Before a seizure, or a recording without one',
+    'No result yet: the code is written but has not scored the test set.',
   ],
   '/projects/': [
-    'Brain signals, neuron models, behavior and AI tools.', 'Neuroscience', 'AI systems',
+    'Brain signals, neuron models, behavior and AI tools.', 'Featured', 'More',
     'Testing whether EEG can show the run-up to a seizure.', 'More on the Research page',
     'Sleep has stages. SleepStates tries to find them from one EEG channel without being told the answers, then compares what it found with expert labels from the public Sleep-EDF dataset.',
     'I wrote the PCA, Gaussian mixture and hidden Markov models from scratch in NumPy.',
@@ -77,7 +80,7 @@ const COPY = {
     'Recovery check: across 100 simulated participants, the planning weight was recovered with r = 0.72 at 400 trials and r = 0.64 at 200.',
     'When a mouse looks at a picture, how much of its brain response can a neural network predict?',
     'The pipeline is built to compare six visual areas, using public Allen Brain Observatory data, with the layers of ResNet-18.',
-    'An end-to-end seizure forecasting prototype I built solo', 'The gain was a data leak, so I threw it out.',
+    'An end-to-end seizure forecasting prototype I built solo', 'A version that saw no EEG at all scored just as high, so the gain was a shortcut and I threw it out.',
     'VC Gauntlet won first place', 'Six AI agents sit as an investment committee. You submit a startup idea, they debate it live, and they reach a verdict.',
     'The VC asks whether the idea could become a venture-scale company. It looks at market size, business model and how you would reach your first 100 users, then says invest, maybe or pass.',
     'The Customer thinks like the buyer. It weighs how painful the problem is, what people use today, what switching would cost and whether they would pay.',
@@ -104,6 +107,10 @@ const COPY = {
     'Drag the slider. Each dot is a possible grasp, placed by the robot’s predicted chance of success. Filled dots would work and hollow dots would fail. Raise the bar and the robot makes fewer wrong calls, but leaves more undecided. Coral dots are wrong calls.',
     'Don’t grasp', 'Hold back', 'Grasp', 'decided', 'held back', 'wrong calls',
     'Made-up example data to show the idea. These are not project results.',
+  ],
+  '/projects/seizurecast/': [
+    'The result I had to throw out', 'Question', 'Method', 'Mistake', 'Result', 'Lesson',
+    '0.623', '0.627', '60 minutes, no EEG at all', 'A research prototype, not a medical device. It cannot warn of seizures.',
   ],
 };
 
@@ -136,7 +143,7 @@ const walk = (dir) => readdirSync(dir).flatMap((n) => {
   return ['node_modules', '.git', '.astro'].includes(n) ? [] : statSync(p).isDirectory() ? walk(p) : [p];
 });
 
-test('phone number appears only in the resume, never in pages, source or Git history', async () => {
+test('no phone number in the public resume, pages, source or Git history', async () => {
   const textual = ['.astro', '.ts', '.js', '.mjs', '.json', '.md', '.html', '.css', '.txt', '.xml', '.yml', '.svg'];
   for (const file of walk('.').filter((f) => textual.includes(extname(f)) && !f.endsWith('package-lock.json'))) {
     const hit = strip(readFileSync(file, 'utf8')).match(PHONE);
@@ -152,9 +159,9 @@ test('phone number appears only in the resume, never in pages, source or Git his
     resume += (await p.getAnnotations()).map((a) => a.url ?? '').join(' ');
   }
   assert.ok(resume.includes('bhargdb@gmail.com'), 'resume text was not read');
-  // Owner's decision, 2026-12-27: the public resume carries one phone number.
+  // Owner's decision, 2027-01-01: the public resume has no phone number.
   const numbers = resume.match(new RegExp(PHONE.source, 'g')) ?? [];
-  assert.ok(numbers.length <= 1, 'the resume has more than one phone number');
+  assert.equal(numbers.length, 0, 'the public resume has a phone number');
   if (existsSync('.git')) {
     const log = execFileSync('git', ['log', '--all', '-p', '--', '.', ':!package-lock.json', ':!*.svg'], { encoding: 'utf8', maxBuffer: 1e8 });
     assert.equal(strip(log).match(PHONE), null, 'Git history has something shaped like a phone number');
@@ -162,7 +169,7 @@ test('phone number appears only in the resume, never in pages, source or Git his
 });
 
 test('titles, one H1, canonical and no console errors', async () => {
-  const titles = { '/': 'Bharg Patel', '/research/': 'Research | Bharg Patel', '/projects/': 'Projects | Bharg Patel', '/robotics/': 'Robotics | Bharg Patel' };
+  const titles = { '/': 'Bharg Patel', '/research/': 'Research | Bharg Patel', '/projects/': 'Projects | Bharg Patel', '/robotics/': 'Robotics | Bharg Patel', '/projects/seizurecast/': 'SeizureCast case study | Bharg Patel' };
   for (const path of PAGES) {
     const { page, context, errors } = await open(path);
     assert.equal(await page.title(), titles[path]);
@@ -213,7 +220,7 @@ test('LinkedIn and GitHub open in a new tab', async () => {
 });
 
 test('one dot per block in the side margins, lit as its block is centred', async () => {
-  const expected = { '/': 5, '/research/': 3, '/projects/': 8, '/robotics/': 3 };
+  const expected = { '/': 3, '/research/': 3, '/projects/': 8, '/robotics/': 3, '/projects/seizurecast/': 5 };
   for (const path of PAGES) {
     const { page, context } = await open(path, { viewport: { width: 1728, height: 900 }, reducedMotion: 'reduce' });
     const dots = page.locator('#zigzag circle');
